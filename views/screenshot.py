@@ -132,8 +132,8 @@ class ScreenshotManager:
                 )
                 milliseconds = int(abs(diff_timestamp.total_seconds() * 1000))
 
-                if milliseconds <= 1500:
-                    time.sleep(1.5)
+                if milliseconds <= 1000:
+                    time.sleep(1)
 
     def start(self):
         """Start the screenshot capture."""

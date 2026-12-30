@@ -272,7 +272,9 @@ class FaceVerification:
 
                 # Ensure coordinates are within bounds
                 height, width = img_rgb.shape[:2]
-                x, y = max(0, x), max(0, y)
+                padding = 70
+
+                x, y = max(0, x - padding), max(0, y - padding)
                 w, h = min(w, width - x), min(h, height - y)
 
                 if w <= 0 or h <= 0:
@@ -281,6 +283,8 @@ class FaceVerification:
                         "is_verified": False,
                         "timestamp": datetime.now().isoformat(),
                     }
+                w += padding
+                h += padding
 
                 face_img = img_rgb[y : y + h, x : x + w]
 

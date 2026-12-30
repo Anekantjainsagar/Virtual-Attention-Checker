@@ -66,6 +66,7 @@ class FaceDetector:
                 y = int(box.ymin * ih)
                 w = int(box.width * iw)
                 h = int(box.height * ih)
+                # print(x, y, w, h)
 
                 # Calculate proportional padding (50% of face width/height)
                 h_pad = int(w * 0.3)
@@ -76,6 +77,8 @@ class FaceDetector:
                 right = min(iw, x + w + h_pad)
                 bottom = min(ih, y + h + v_pad)
                 left = max(0, x - h_pad)
+
+                # print(top, right, bottom, left)
 
                 face_locations.append((top, right, bottom, left))
 
@@ -121,19 +124,6 @@ class FaceDetector:
         width = right - left
         if height <= 0 or width <= 0:
             return {"is_verified": False, "timestamp": datetime.now().isoformat()}
-
-        # # Add proportional padding (20% of face width/height)
-        # h_pad = int(width * 0.2)
-        # v_pad = int(height * 0.2)
-
-        # top = max(0, top - v_pad)
-        # left = max(0, left - h_pad)
-        # bottom = min(image.shape[0], bottom + v_pad)
-        # right = min(image.shape[1], right + h_pad)
-
-        # # Validate final dimensions
-        # if bottom <= top or right <= left:
-        #     return {"is_verified": False}
 
         # Crop the face
         cropped_face = image[top:bottom, left:right]
